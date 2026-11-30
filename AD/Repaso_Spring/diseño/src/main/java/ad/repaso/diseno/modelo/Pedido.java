@@ -1,9 +1,6 @@
 package ad.repaso.diseno.modelo;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 
 @Getter
@@ -12,16 +9,17 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 @Entity
-public class DireccionEnvio {
+public class Pedido {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
 
-    String calle;
-    String ciudad;
-    String codigoPostal;
-    String pais;
-    
+    String nombre;
+
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "direccion_envio_id", nullable = false, unique = true)
+    DireccionEnvio direccionEnvio;
 
 }

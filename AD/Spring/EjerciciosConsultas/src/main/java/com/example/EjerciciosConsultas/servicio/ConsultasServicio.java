@@ -1,5 +1,6 @@
 package com.example.EjerciciosConsultas.servicio;
 
+import com.example.EjerciciosConsultas.dto.CocheBasicoDTO;
 import com.example.EjerciciosConsultas.modelo.Cliente;
 import com.example.EjerciciosConsultas.modelo.Coche;
 import com.example.EjerciciosConsultas.repositorio.ClienteRepositorio;
@@ -13,7 +14,6 @@ import org.w3c.dom.ls.LSException;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 public class ConsultasServicio {
 
     @Autowired
@@ -46,6 +46,18 @@ public class ConsultasServicio {
 
     public List<String> cochesJuntoARevisiones() {
         return cocheRepository.cochesJuntoARevisiones();
+    }
+
+    public Cliente clientePorMatricula(String matricula) {
+        return clienteRepository.findClienteByMatricula(matricula);
+    }
+
+    public Cliente clientePorRevision(String codigoRevision) {
+        return clienteRepository.findClienteByRevision(codigoRevision);
+    }
+
+    public List<CocheBasicoDTO> listadoCochesBasico() {
+        return cocheRepository.listarCochesBasico();
     }
 
 }

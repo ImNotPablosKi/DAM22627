@@ -1,5 +1,6 @@
 package com.example.EjerciciosConsultas;
 
+import com.example.EjerciciosConsultas.dto.CocheBasicoDTO;
 import com.example.EjerciciosConsultas.modelo.Cliente;
 import com.example.EjerciciosConsultas.modelo.Coche;
 import com.example.EjerciciosConsultas.repositorio.ClienteRepositorio;
@@ -53,6 +54,10 @@ public class EjerciciosConsultasApplication implements CommandLineRunner {
 
 		System.out.println("= EJ 5 Obtener de cada coche su matrícula y el número de revisiones q ha tenido =");
 		imprimirLista(servicio.cochesJuntoARevisiones(), System.out::println);
+
+		for (CocheBasicoDTO coche: servicio.listadoCochesBasico()) {
+			System.out.println(coche.nombreCliente() + " tiene el coche " + coche.matricula());
+		}
 
 //		Scanner teclado = new Scanner(System.in);
 //		while (true) {
