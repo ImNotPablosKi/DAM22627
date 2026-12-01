@@ -1,4 +1,4 @@
-package Ejercicio2;
+package Ejercicio2_Ej1;
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
