@@ -24,8 +24,8 @@ public class Pelicula {
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(
             name = "pelis_actores",
-            joinColumns = @JoinColumn(name = "pelicula_id"), // FK
-            inverseJoinColumns = @JoinColumn(name = "actor_id")
+            joinColumns = @JoinColumn(name = "pelicula_id"), // MI CAMPO
+            inverseJoinColumns = @JoinColumn(name = "actor_id") // EL CAMPO DEL OTRO
     )
     private Set<Actor> actores = new HashSet<>();
 

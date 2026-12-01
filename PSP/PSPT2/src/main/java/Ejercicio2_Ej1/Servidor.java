@@ -18,7 +18,7 @@ import java.util.concurrent.Executors;
 
 public class Servidor {
 
-    static final Path CARPETA = Path.of("src/main/java/Ejercicio2/imagenes");
+    static final Path CARPETA = Path.of("src/main/java/Ejercicio2_Ej1/imagenes");
 
     static void main() {
 

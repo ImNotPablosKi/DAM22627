@@ -28,7 +28,7 @@ public class HiloServidor implements Runnable {
                 Socket socket = this.cliente;
                 ObjectOutputStream out = new ObjectOutputStream(cliente.getOutputStream());
                 ObjectInputStream in = new ObjectInputStream(cliente.getInputStream())
-                ) {
+        ) {
 
             Peticion peticion;
             Respuesta respuesta = null;
