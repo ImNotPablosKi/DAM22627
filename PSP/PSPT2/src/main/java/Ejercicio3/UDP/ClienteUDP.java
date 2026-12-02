@@ -9,7 +9,7 @@ import java.util.Scanner;
 public class ClienteUDP {
 
     public static void main(String[] args) {
-        // 1. Abrimos el buzón del cliente (sin puerto fijo) y el Scanner
+        // Abrimos conexion del cliente sin puerto fijo y el Scanner
         try (
                 DatagramSocket socket = new DatagramSocket();
                 Scanner sc = new Scanner(System.in)
@@ -58,17 +58,18 @@ public class ClienteUDP {
 
     // Método auxiliar que encapsula el envío y la recepción del datagrama
     private static String enviarYRecibir(DatagramSocket socket, InetAddress ip, int puerto, String mensaje) throws IOException {
-        // 1. Convertir texto a bytes y enviar datagrama
+
+        // Convertir texto a bytes y enviar datagrama
         byte[] datosEnvio = mensaje.getBytes();
         DatagramPacket paqueteEnvio = new DatagramPacket(datosEnvio, datosEnvio.length, ip, puerto);
         socket.send(paqueteEnvio);
 
-        // 2. Preparar sobre vacío y esperar respuesta del servidor
+        // Preparar sobre vacío y esperar respuesta del servidor
         byte[] bufferRespuesta = new byte[2048];
         DatagramPacket paqueteRespuesta = new DatagramPacket(bufferRespuesta, bufferRespuesta.length);
         socket.receive(paqueteRespuesta);
 
-        // 3. Convertir solo los bytes recibidos (0 a getLength()) a String
+        // Convertir solo los bytes recibidos (0 a getLength()) a String
         return new String(paqueteRespuesta.getData(), 0, paqueteRespuesta.getLength());
     }
 }
