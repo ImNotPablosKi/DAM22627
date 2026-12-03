@@ -84,11 +84,8 @@ public class Cliente {
         DatagramPacket paquete = new DatagramPacket(buffer, buffer.length);
         socket.receive(paquete);
 
-        return new String(paquete.getData(), 0, getLength(paquete)).trim();
+        return new String(paquete.getData(), 0, paquete.getLength()).trim();
 
     }
 
-    private static int getLength(DatagramPacket paquete) {
-        return paquete.getLength();
-    }
 }

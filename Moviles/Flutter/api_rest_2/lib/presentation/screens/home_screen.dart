@@ -12,7 +12,10 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+
   bool loaded = false;
+
+  final _controller = ScrollController();
 
   @override
   void initState() {
@@ -20,9 +23,12 @@ class _HomeScreenState extends State<HomeScreen> {
     _cargarDatos();
   }
 
+  int pagina = 1;
+
   Future<void> _cargarDatos() async {
+
     // 1. Usamos context.read para llamar al método sobre la instancia REAL del provider
-    await context.read<RickMortyProvider>().obtenerPersonajes();
+    await context.read<RickMortyProvider>().obtenerPersonajes(pagina);
 
     // 2. Verificamos que el widget siga en pantalla antes de actualizar el estado
     if (!mounted) return;
@@ -33,6 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
       appBar: AppBar(title: Text("Rick & Morty"), centerTitle: true),
       body: SizedBox(
