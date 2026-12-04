@@ -8,7 +8,7 @@ class Controller:
 
     def __init__(self, ventana):
 
-        self.v = ventana #dentro de def __init__ utilizo ventana. 
+        self.v = ventana # dentro de def __init__ utilizo ventana.
         #Y creo self.v para poder acceder a esta misma ventana desde el resto de funciones
         self.indice = 0
 
