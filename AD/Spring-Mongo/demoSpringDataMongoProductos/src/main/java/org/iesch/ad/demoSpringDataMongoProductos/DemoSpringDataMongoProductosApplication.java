@@ -23,30 +23,55 @@ public class DemoSpringDataMongoProductosApplication implements CommandLineRunne
 	@Override
 	public void run(String... args) throws Exception {
 
-		System.out.println("===== INSERTAR =====");
+		System.out.println("==== LIMPIEZA ====");
+		productoRepository.deleteAll();
 
-//		Producto producto = Producto.builder()
-//				.sku("BY1258CA")
-//				.nombre("Coche de juguete")
-//				.categoria("Juguetes")
-//				.precio(15.59)
-//				.stock(12)
-//		.build();
-//
-//		productoRepository.save(producto);
+		System.out.println("==== CRUD BÁSICO ====");
+		Producto producto1 = Producto.builder().sku("TEC-001")
+				.nombre("Teclado Mecánico").categoria("Periféricos")
+				.precio(89.99).stock(15).etiquetas(List.of("gaming", "mecanico", "usb"))
+				.build();
 
-		System.out.println("===== TOTAL PRODUCTOS =====");
-//		List<Producto> productoList = productoRepository.findAll();
-//		System.out.println(productoList);
+		Producto producto2 = Producto.builder().sku("MON-001")
+				.nombre("Monitor 27' 4K IPS").categoria("Monitores")
+				.precio(349.99).stock(8).etiquetas(List.of("4K", "IPS", "oficina"))
+				.build();
 
-		System.out.println("===== ACTUALIZAR =====");
-		// Update
-		Producto producto = productoRepository.findById("6b07278c3cd534fe03f1e1b9").get();
-		System.out.println(producto);
 
-		System.out.println("===== BORRAR =====");
-		// Delete
-		productoRepository.deleteById("6b07278c3cd534fe03f1e1b9");
+		Producto producto3 = Producto.builder().sku("RAT-003")
+				.nombre("Ratón inalámbrico ergonómico").categoria("Periféricos")
+				.precio(49.99).stock(0).etiquetas(List.of("raton", "inalambrico", "ergonomico"))
+				.build();
+
+		List<Producto> productoList = productoRepository.saveAll(List.of(producto1, producto2, producto3));
+
+		System.out.println("==== Sacamos de BBDD ====");
+		System.out.println("Nº Productos guardados: " + productoRepository.count());
+		System.out.println("==== MOSTRAMOS ====");
+		System.out.println(productoRepository.findAll());
+
+		// Demostración de la ausencia del dirty checking
+		// Nos obliga a guardar!!
+
+		producto1.setPrecio(79.99);
+
+		// Me lo traigo de BBDD
+		Optional<Producto> optionalProducto1enBBDD = productoRepository.findById(producto1.getId());
+		if (optionalProducto1enBBDD.isPresent()) {
+
+			Producto producto1enBBDD = optionalProducto1enBBDD.get();
+			System.out.println("Muestro q el dirty checking no va: (precio no cambió) --> " + producto1enBBDD);
+			System.out.println("Actualizo en BBDD");
+			productoRepository.save(producto1);
+
+			System.out.println("Confirmamos el cambio");
+			Producto productoTrasUpdate = productoRepository.findById(producto1.getId()).orElseThrow(
+					() -> new IllegalArgumentException("ERROOOORRR")
+			);
+
+			System.out.println("Tras el cambio: " + productoTrasUpdate);
+
+		}
 
 	}
 }
