@@ -7,9 +7,10 @@ from modelo.productosdb import (
 
 
 from vista.ventana_ui import Ui_MainWindow
+from PyQt6.QtCore import QLocale
 from PyQt6.QtCore import QSize, Qt
 from PyQt6.QtWidgets import QButtonGroup, QStyleFactory , QStatusBar, QApplication, QMainWindow, QHBoxLayout, QWidget, QVBoxLayout, QPushButton, QRadioButton, QGroupBox, QGridLayout, QStackedLayout, QTabWidget, QLabel, QLineEdit, QTextEdit, QCheckBox, QToolBar, QDialog
-
+from PyQt6.QtGui import QDoubleValidator, QIntValidator
         
 class MainWindow(QMainWindow, Ui_MainWindow):
     
@@ -50,15 +51,23 @@ class Controller:
         dato = self.productos[self.actual]
         self.v.editId.setText(str(dato[0]))
         self.v.editProducto.setText(dato[1])
-        self.v.editPrecio.setText(str(dato[2]))
+        self.v.editPrecio.setText(
+            QLocale().toString(float(dato[2]), "f", 2)
+        )
+        
         self.v.editVentas.setText(str(dato[3]))
 
         # Calcular los campos de importe e importe con el iva 
         importeTotal = dato[2] * dato[3]
         importeIva = importeTotal * 1.21
-        self.v.editImporte.setText(str(importeTotal))
 
-        self.v.editIVA.setText(str(importeIva))
+        self.v.editImporte.setText(
+            QLocale().toString(float(importeTotal), "f", 2)
+        )
+
+        self.v.editIVA.setText(
+            QLocale().toString(float(importeIva), "f", 2)
+        )
         
         self.v.comboCategoria.setCurrentIndex(dato[4]-1)
         self.v.comboMarca.setCurrentIndex(dato[5]-1)
