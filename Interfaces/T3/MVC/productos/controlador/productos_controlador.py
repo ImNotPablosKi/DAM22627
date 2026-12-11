@@ -1,7 +1,8 @@
 from modelo.productosdb import (
     obtener_productos,
     obtener_marcas,
-    obtener_categorias
+    obtener_categorias,
+    
 )
 
 
@@ -19,8 +20,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         self.setupUi(self)
         self.show()
         self.v = self
-        self.comboMarca
-        
+        self.comboMarca        
         
 
 class Controller:
@@ -55,7 +55,9 @@ class Controller:
             QLocale().toString(float(dato[2]), "f", 2)
         )
         
-        self.v.editVentas.setText(str(dato[3]))
+        self.v.editVentas.setText(
+            QLocale().toString(int(dato[3]))
+        )
 
         # Calcular los campos de importe e importe con el iva 
         importeTotal = dato[2] * dato[3]
@@ -95,4 +97,5 @@ class Controller:
     def irAlFinal(self):
         self.actual = len(self.productos) - 1
         self.ponerDatos()
-    
+
+
