@@ -22,5 +22,19 @@ public class Libro {
     @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
 
+    public Long getId() {
+        return id;
+    }
 
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public String getAutor() {
+        return autor;
+    }
+
+    public Categoria getCategoria() {
+        return categoria;
+    }
 }

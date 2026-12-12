@@ -18,6 +18,18 @@ public class Categoria {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
 
+    public Long getId() {
+        return id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public List<Libro> getLibros() {
+        return libros;
+    }
+
     String nombre;
 
     // Sin CascadeType.REMOVE para proteger los libros al borrar la categoría
