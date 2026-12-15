@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "19348278607",
+    "project_id": "fireflutter-dam-97500",
+    "storage_bucket": "fireflutter-dam-97500.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:19348278607:android:d1c1d2a9022cd3ff23093a",
+        "android_client_info": {
+          "package_name": "org.iesch.pablo_firebase"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDP5Ia3w6yBA048MvKwYLN23KaqMi5bueE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
